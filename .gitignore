@@ -1,0 +1,31 @@
+# LaTeX build outputs
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.synctex.gz
+*.synctex
+*.fls
+*.fdb_latexmk
+*.toc
+*.lof
+*.lot
+*.xdv
+*.nav
+*.snm
+*.vrb
+*.xmpdata
+pdfa.xmpi
+*.abs
+main.pdf
+paper.pdf
+
+# Python
+__pycache__/
+*.pyc
+
+# System files
+.DS_Store

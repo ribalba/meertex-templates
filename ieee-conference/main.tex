@@ -1,0 +1,172 @@
+%% Venue: {{conference}} {{year}}
+%% Track: {{track}}
+%% IEEE conference format. Note the call for papers, the page limit, the
+%% review model and the deadline here.
+%%
+%% Some venues ask for A4 paper, ICT4S for example. Then add a4paper:
+%%   \documentclass[10pt,conference,a4paper]{IEEEtran}
+\documentclass[10pt,conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+
+% Visible placeholders. Nothing marked like this may go into the submission.
+\DeclareRobustCommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\DeclareRobustCommand{\CITE}[1]{\textcolor{blue}{[CITE: #1]}}
+
+% Every number from the data comes from generated macros. A script in the
+% analysis writes them to output/numbers.tex. The paper also compiles
+% without the file.
+\IfFileExists{output/numbers.tex}{\input{output/numbers.tex}}{}
+
+\begin{document}
+
+\title{{{title}}}
+
+% For a double-blind review replace the block with
+% \author{\IEEEauthorblockN{Anonymous Author(s)}}
+\author{\IEEEauthorblockN{{{author}}}
+\IEEEauthorblockA{\todo{affiliation, city, country, email}}}
+
+\maketitle
+
+\begin{abstract}
+% 150 to 250 words without citations. Context, gap, claim, method,
+% results with hard numbers, and one bounded sentence on what follows.
+\todo{abstract}
+\end{abstract}
+
+\begin{IEEEkeywords}
+\todo{keywords}
+\end{IEEEkeywords}
+
+%% ---------------------------------------------------------------------------
+%% 1. Problem frame
+%% ---------------------------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+% Why the problem matters, what exactly is missing and how this paper frames
+% it. Open broad with a cited number, narrow down and name the gap.
+
+\todo{context with a cited number} \CITE{source of the number}
+
+\todo{the gap}
+
+This paper addresses \todo{one sentence on what this paper does}.
+
+% For empirical work, one answerable research question per line.
+% RQ1 ...
+% RQ2 ...
+
+This paper makes \todo{number} contributions.
+(1) \todo{artifact or finding} (Section~\ref{sec:approach}).
+(2) \todo{artifact or finding} (Section~\ref{sec:implementation}).
+(3) \todo{artifact or finding} (Section~\ref{sec:evaluation}).
+
+\section{Background}
+\label{sec:background}
+% The concepts, formulas and terms the paper relies on. Scope choices are
+% stated here. Every abbreviation is introduced once.
+
+\todo{background}
+
+\section{Related Work}
+\label{sec:related}
+% Organised by strands of work, not paper by paper. Ends with a gap
+% paragraph. Existing work establishes A, B and C. It does not provide D.
+
+\todo{related work}
+
+%% ---------------------------------------------------------------------------
+%% 2. Analysis
+%% ---------------------------------------------------------------------------
+\section{Approach}
+\label{sec:approach}
+% The conceptual core. Requirements, model, assumptions with their
+% consequences, design decisions and the alternatives that were rejected.
+
+\todo{approach}
+
+%% ---------------------------------------------------------------------------
+%% 3. Implementation
+%% ---------------------------------------------------------------------------
+\section{Implementation}
+\label{sec:implementation}
+% The concrete realisation, with enough detail that someone else can repeat
+% it. Hardware, software, versions, the procedure and what did not work.
+
+\todo{implementation}
+
+%% ---------------------------------------------------------------------------
+%% 4. Evaluation
+%% ---------------------------------------------------------------------------
+\section{Evaluation}
+\label{sec:evaluation}
+% What was measured, the numbers and what they mean. Often one subsection
+% per research question, each closing with an "Answer to RQx." paragraph.
+
+\todo{evaluation}
+
+%% ---------------------------------------------------------------------------
+%% 5. Limitations
+%% ---------------------------------------------------------------------------
+\section{Limitations}
+\label{sec:limitations}
+% What the results cannot carry, and why. Group the limitations into named
+% classes, for empirical work Construct, Internal, External and Reliability.
+
+\todo{limitations}
+
+%% ---------------------------------------------------------------------------
+%% 6. Discussion
+%% ---------------------------------------------------------------------------
+\section{Discussion}
+\label{sec:discussion}
+% What follows from the results for different audiences, including the
+% risks of the contribution itself.
+
+\todo{discussion}
+
+%% ---------------------------------------------------------------------------
+%% 7. Conclusion
+%% ---------------------------------------------------------------------------
+\section{Conclusion}
+\label{sec:conclusion}
+% The thesis in one sentence, the key numbers and concrete next steps.
+
+\todo{conclusion}
+
+A natural next step is \todo{concrete future work}.
+
+%% ---------------------------------------------------------------------------
+%% Back matter
+%% ---------------------------------------------------------------------------
+\section*{Data Availability}
+% Where the data, code and measurement runs are, with links and licence.
+\todo{data availability}
+
+\section*{Acknowledgements}
+% Funder with grant number. Withhold it during a double-blind review.
+\todo{funding and acknowledgements}
+
+\textbf{Use of AI.} \todo{which AI tools were used for what, and what the
+authors checked}
+
+% refs.bib holds one example entry so that the bibliography compiles from
+% the start. Delete this line and the entry once the paper cites real work.
+\nocite{lamport1994latex}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

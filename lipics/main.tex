@@ -1,0 +1,180 @@
+%% Venue: {{conference}} {{year}}
+%% Track: {{track}}
+%% LIPIcs format (lipics-v2021) of Dagstuhl Publishing, also used by OASIcs
+%% and other series. Note the call for papers, the page limit and the
+%% deadline here.
+%%
+%% lipics-v2021.cls, cc-by.pdf and lipics-logo-bw.pdf come from the lipics
+%% bundle, https://ctan.org/pkg/lipics
+%% For an anonymous review add the option anonymous. The class then hides
+%% authors, affiliations, funding and acknowledgements.
+\documentclass[a4paper,UKenglish,cleveref,autoref,thm-restate]{lipics-v2021}
+
+\bibliographystyle{plainurl}
+
+\title{{{title}}}
+
+% Short title for the running head. Shorten it if the title is long.
+\titlerunning{{{title}}}
+
+% \author{Name}{Affiliation, city, country}{email}{ORCID URL}{funding}
+% One \author line per author. Empty fields stay as {}.
+\author{{{author}}}{\todo{affiliation, city, country}}{}{}{}
+
+% Initials and surnames for the running head.
+\authorrunning{{{author}}}
+
+% The copyright holders, usually all authors with full names.
+\Copyright{{{author}}}
+
+% CCS concepts from https://dl.acm.org/ccs with their relevance, for example
+% \ccsdesc[500]{Software and its engineering~Software performance}
+\ccsdesc[500]{\todo{CCS concept}}
+
+\keywords{\todo{keywords}}
+
+% Optional fields. The class prints them on the first page.
+% \category{}
+% \supplement{}
+% \funding{}
+% \acknowledgements{}
+
+% Set by the editors for the camera-ready version.
+% \ArticleNo{}
+
+\usepackage{booktabs}
+\usepackage{microtype}
+
+% Visible placeholders. Nothing marked like this may go into the submission.
+\DeclareRobustCommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\DeclareRobustCommand{\CITE}[1]{\textcolor{blue}{[CITE: #1]}}
+
+% Every number from the data comes from generated macros. A script in the
+% analysis writes them to output/numbers.tex. The paper also compiles
+% without the file.
+\IfFileExists{output/numbers.tex}{\input{output/numbers.tex}}{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+% 150 to 250 words without citations. Context, gap, claim, method,
+% results with hard numbers, and one bounded sentence on what follows.
+\todo{abstract}
+\end{abstract}
+
+%%% ------------------------------------------------------------
+%%% 1. Problem frame
+%%% ------------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+% Why the problem matters, what exactly is missing and how this paper frames
+% it. Open broad with a cited number, narrow down and name the gap.
+
+\todo{context with a cited number} \CITE{source of the number}
+
+\todo{the gap}
+
+This paper addresses \todo{one sentence on what this paper does}.
+
+% For empirical work, one answerable research question per line.
+% RQ1 ...
+% RQ2 ...
+
+This paper makes \todo{number} contributions.
+(1) \todo{artifact or finding} (Section~\ref{sec:approach}).
+(2) \todo{artifact or finding} (Section~\ref{sec:implementation}).
+(3) \todo{artifact or finding} (Section~\ref{sec:evaluation}).
+
+\section{Background and Related Work}
+\label{sec:related}
+% The concepts and terms the paper relies on. Prior work organised by
+% strands, ending with a gap paragraph. Existing work establishes A, B and
+% C. It does not provide D.
+
+\todo{background and related work}
+
+%%% ------------------------------------------------------------
+%%% 2. Analysis
+%%% ------------------------------------------------------------
+\section{Approach}
+\label{sec:approach}
+% The conceptual core. Requirements, model, assumptions with their
+% consequences, design decisions and the alternatives that were rejected.
+
+\todo{approach}
+
+%%% ------------------------------------------------------------
+%%% 3. Implementation
+%%% ------------------------------------------------------------
+\section{Implementation}
+\label{sec:implementation}
+% The concrete realisation, with enough detail that someone else can repeat
+% it. Hardware, software, versions, the procedure and what did not work.
+
+\todo{implementation}
+
+%%% ------------------------------------------------------------
+%%% 4. Evaluation
+%%% ------------------------------------------------------------
+\section{Evaluation}
+\label{sec:evaluation}
+% What was measured, the numbers and what they mean. Often one subsection
+% per research question, each closing with an "Answer to RQx." paragraph.
+
+\todo{evaluation}
+
+%%% ------------------------------------------------------------
+%%% 5. Limitations
+%%% ------------------------------------------------------------
+\section{Threats to Validity}
+\label{sec:threats}
+% What the results cannot carry, and why. Group them into named classes,
+% for empirical work Construct, Internal, External and Reliability.
+
+\todo{threats to validity}
+
+%%% ------------------------------------------------------------
+%%% 6. Discussion
+%%% ------------------------------------------------------------
+\section{Discussion}
+\label{sec:discussion}
+% What follows from the results for different audiences, including the
+% risks of the contribution itself.
+
+\todo{discussion}
+
+%%% ------------------------------------------------------------
+%%% 7. Conclusion
+%%% ------------------------------------------------------------
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+% The thesis in one sentence, the key numbers and concrete next steps.
+
+\todo{conclusion}
+
+A natural next step is \todo{concrete future work}.
+
+%%% ------------------------------------------------------------
+%%% Back matter
+%%% ------------------------------------------------------------
+\section*{Data Availability}
+\label{sec:data}
+% Where the data, code and measurement runs are, with links and licence.
+\todo{data availability}
+
+\subsubsection*{Acknowledgements}
+% Funder with grant number. Withhold it during an anonymous review.
+\todo{funding and acknowledgements}
+
+\subsubsection*{Use of Generative AI}
+\todo{which AI tools were used for what, and what the authors checked}
+
+% refs.bib holds one example entry so that the bibliography compiles from
+% the start. Delete this line and the entry once the paper cites real work.
+\nocite{lamport1994latex}
+
+\bibliography{refs}
+
+\end{document}

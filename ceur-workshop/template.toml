@@ -1,0 +1,10 @@
+name = "CEUR workshop paper"
+description = "One-column workshop paper in the CEURART format of CEUR Workshop Proceedings. The class and its bibliography style are bundled, with a short skeleton in which related work is one paragraph, and the declaration on generative AI that CEUR-WS requires."
+category = "Workshop paper"
+classes = ["ceurart"]
+main_file = "main.tex"
+language = "en"
+order = 10
+fill = ["main.tex"]
+source = "https://ceur-ws.org/Vol-XXX/CEURART.zip"
+license = "ceurart.cls (CEUR-WS.org) is LPPL-1.3 or later. elsarticle-num-names.bst (Elsevier) is LPPL-1.2 or later. The rest CC0-1.0."

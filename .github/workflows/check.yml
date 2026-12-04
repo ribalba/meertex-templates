@@ -1,0 +1,16 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    container: texlive/texlive:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Python if the image lacks it
+        run: command -v python3 || (apt-get update && apt-get install -y --no-install-recommends python3)
+      - name: Validate and compile every template
+        run: python3 tools/check.py --compile

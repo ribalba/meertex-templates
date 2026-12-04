@@ -1,0 +1,184 @@
+%% Venue: {{conference}} {{year}}
+%% Track: {{track}}
+%% ACM conference format (acmart, sigconf). Note the call for papers, the
+%% page limit, the review model and the deadline here.
+%%
+%% The options below are for the submission. review adds line numbers and
+%% anonymous hides the authors. For a single-blind review drop anonymous.
+%% For the camera-ready version drop both and fill in the rights block
+%% below with the values from the ACM rights form.
+%% Some venues want nonacm, which drops the ACM reference format and the
+%% copyright block, for example when they publish outside the ACM.
+\documentclass[sigconf,review,anonymous]{acmart}
+
+%% Rights block. After acceptance the ACM rights form gives the values.
+\setcopyright{acmlicensed}
+% \copyrightyear{}
+% \acmYear{}
+% \acmDOI{}
+% \acmConference[Short name]{Full name}{Dates}{City, Country}
+% \acmISBN{}
+
+\usepackage{booktabs}
+\usepackage{xcolor}
+
+% Visible placeholders. Nothing marked like this may go into the submission.
+\DeclareRobustCommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\DeclareRobustCommand{\CITE}[1]{\textcolor{blue}{[CITE: #1]}}
+
+% Every number from the data comes from generated macros. A script in the
+% analysis writes them to output/numbers.tex. The paper also compiles
+% without the file.
+\IfFileExists{output/numbers.tex}{\input{output/numbers.tex}}{}
+
+\begin{document}
+
+\title{{{title}}}
+
+\author{{{author}}}
+\affiliation{%
+  \institution{\todo{institution}}
+  \city{\todo{city}}
+  \country{\todo{country}}
+}
+% \email{} takes the plain address, without macros.
+
+% Short author list for the running head, such as Doe and Roe.
+% \renewcommand{\shortauthors}{}
+
+\begin{abstract}
+% 150 to 250 words without citations. Context, gap, claim, method,
+% results with hard numbers, and one bounded sentence on what follows.
+\todo{abstract}
+\end{abstract}
+
+%% CCS concepts. Generate them at https://dl.acm.org/ccs and paste the
+%% CCSXML block and the \ccsdesc lines here, for example
+%% \ccsdesc[500]{Software and its engineering~Software performance}
+
+\keywords{\todo{keywords}}
+
+\maketitle
+
+%% ---------------------------------------------------------------------------
+%% 1. Problem frame
+%% ---------------------------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+% Why the problem matters, what exactly is missing and how this paper frames
+% it. Open broad with a cited number, narrow down and name the gap.
+
+\todo{context with a cited number} \CITE{source of the number}
+
+\todo{the gap}
+
+This paper addresses \todo{one sentence on what this paper does}.
+
+% For empirical work, one answerable research question per line.
+% RQ1 ...
+% RQ2 ...
+
+This paper makes \todo{number} contributions.
+(1) \todo{artifact or finding} (Section~\ref{sec:approach}).
+(2) \todo{artifact or finding} (Section~\ref{sec:implementation}).
+(3) \todo{artifact or finding} (Section~\ref{sec:evaluation}).
+
+\section{Background}
+\label{sec:background}
+% The concepts, formulas and terms the paper relies on. Scope choices are
+% stated here. Every abbreviation is introduced once.
+
+\todo{background}
+
+\section{Related Work}
+\label{sec:related}
+% Organised by strands of work, not paper by paper. Ends with a gap
+% paragraph. Existing work establishes A, B and C. It does not provide D.
+
+\todo{related work}
+
+%% ---------------------------------------------------------------------------
+%% 2. Analysis
+%% ---------------------------------------------------------------------------
+\section{Approach}
+\label{sec:approach}
+% The conceptual core. Requirements, model, assumptions with their
+% consequences, design decisions and the alternatives that were rejected.
+
+\todo{approach}
+
+%% ---------------------------------------------------------------------------
+%% 3. Implementation
+%% ---------------------------------------------------------------------------
+\section{Implementation}
+\label{sec:implementation}
+% The concrete realisation, with enough detail that someone else can repeat
+% it. Hardware, software, versions, the procedure and what did not work.
+
+\todo{implementation}
+
+%% ---------------------------------------------------------------------------
+%% 4. Evaluation
+%% ---------------------------------------------------------------------------
+\section{Evaluation}
+\label{sec:evaluation}
+% What was measured, the numbers and what they mean. Often one subsection
+% per research question, each closing with an "Answer to RQx." paragraph.
+
+\todo{evaluation}
+
+%% ---------------------------------------------------------------------------
+%% 5. Limitations
+%% ---------------------------------------------------------------------------
+\section{Limitations}
+\label{sec:limitations}
+% What the results cannot carry, and why. Group the limitations into named
+% classes, for empirical work Construct, Internal, External and Reliability.
+
+\todo{limitations}
+
+%% ---------------------------------------------------------------------------
+%% 6. Discussion
+%% ---------------------------------------------------------------------------
+\section{Discussion}
+\label{sec:discussion}
+% What follows from the results for different audiences, including the
+% risks of the contribution itself.
+
+\todo{discussion}
+
+%% ---------------------------------------------------------------------------
+%% 7. Conclusion
+%% ---------------------------------------------------------------------------
+\section{Conclusion}
+\label{sec:conclusion}
+% The thesis in one sentence, the key numbers and concrete next steps.
+
+\todo{conclusion}
+
+A natural next step is \todo{concrete future work}.
+
+%% ---------------------------------------------------------------------------
+%% Back matter
+%% ---------------------------------------------------------------------------
+\section*{Data Availability}
+% Where the data, code and measurement runs are, with links and licence.
+\todo{data availability}
+
+\begin{acks}
+% Funder with grant number. acmart hides this block in anonymous mode.
+\todo{funding and acknowledgements}
+\end{acks}
+
+% Outside the acks block, so that reviewers see it in anonymous mode too.
+\section*{Use of Generative AI}
+\todo{which AI tools were used for what, and what the authors checked}
+
+% refs.bib holds one example entry so that the bibliography compiles from
+% the start. Delete this line and the entry once the paper cites real work.
+\nocite{lamport1994latex}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}

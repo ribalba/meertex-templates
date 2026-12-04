@@ -1,0 +1,10 @@
+name = "DFG research grant (Sachbeihilfe)"
+description = "Project description for a DFG research grant (Sachbeihilfe) with the sections 1 to 5 of the elan template as DFG form 54.01 describes them, in Helvetica 11 pt with 1.2 line spacing. One file per section, each with what the form asks there and the German headings, the format rules at the top of main.tex."
+category = "Proposal"
+classes = ["article"]
+main_file = "main.tex"
+language = "en"
+order = 10
+fill = ["main.tex"]
+source = "https://www.dfg.de/formulare/54_01"
+license = "No class file bundled. The structure follows DFG forms 50.01 and 54.01 (09/26). CC0-1.0."

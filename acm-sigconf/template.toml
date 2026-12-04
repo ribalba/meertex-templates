@@ -1,0 +1,10 @@
+name = "ACM conference paper"
+description = "Two-column ACM paper with acmart in sigconf format, set up for an anonymous review. A single main.tex with the rights block, CCS concepts, keywords, TODO and CITE macros, the sections from introduction to conclusion and a refs.bib."
+category = "Conference paper"
+classes = ["acmart"]
+main_file = "main.tex"
+language = "en"
+order = 20
+fill = ["main.tex"]
+source = "https://ctan.org/pkg/acmart"
+license = "No class file bundled. acmart comes with TeX Live under LPPL-1.3. The rest CC0-1.0."

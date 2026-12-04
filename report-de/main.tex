@@ -1,0 +1,117 @@
+% =============================================================================
+%% Bericht: {{title}}
+%% Anlass: {{conference}} {{year}}
+%
+% Technischer Bericht auf Deutsch. Hier stehen die Leser, der Anlass und
+% Entscheidungen zum Inhalt, die nicht im Text stehen.
+% =============================================================================
+\documentclass[11pt,a4paper,ngerman,parskip=half,headings=small,numbers=noenddot,toc=flat]{scrartcl}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[autostyle=true,german=quotes]{csquotes}
+\usepackage[left=2.5cm,right=2.5cm,top=2.7cm,bottom=2.7cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[headsepline]{scrlayer-scrpage}
+\usepackage[backend=biber,style=numeric,sorting=none,urldate=long]{biblatex}
+\usepackage[hidelinks]{hyperref}
+
+\addbibresource{refs.bib}
+\AtBeginBibliography{\sloppy}
+\graphicspath{{figures/}}
+
+% --- Layout ------------------------------------------------------------------
+\addtokomafont{disposition}{\color{black}}
+\setkomafont{caption}{\small}
+\setkomafont{captionlabel}{\small\bfseries}
+\setcapindent{0pt}
+\clearpairofpagestyles
+\ihead{\small {{title}}}
+\ohead{\small Version 1.0}
+\cfoot{\small\pagemark}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% --- Makros ------------------------------------------------------------------
+% Sichtbare Platzhalter. Nichts davon darf in die abgegebene Fassung.
+\DeclareRobustCommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\DeclareRobustCommand{\CITE}[1]{\textcolor{blue}{[CITE: #1]}}
+% Run-in-Überschrift innerhalb eines Abschnitts oder Absatzes.
+\newcommand{\runin}[1]{\textbf{#1}}
+
+% Alle Zahlen aus den Daten kommen aus erzeugten Makros. Ein Skript der
+% Auswertung schreibt sie nach output/numbers.tex. Der Bericht übersetzt
+% auch ohne die Datei.
+\IfFileExists{output/numbers.tex}{\input{output/numbers.tex}}{}
+
+\hypersetup{
+  pdftitle={{{title}}},
+  pdfauthor={{{author}}},
+  pdflang={de-DE}
+}
+
+\begin{document}
+
+% --- Titelseite --------------------------------------------------------------
+\begin{titlepage}
+  \raggedright
+  \setlength{\parfillskip}{0pt plus 1fil}
+  % Hier kann ein Logo stehen.
+  % \includegraphics[width=5cm]{figures/logo.png}
+
+  \vspace{0.6cm}
+  \noindent\rule{\linewidth}{2pt}
+
+  \vspace{2.6cm}
+  {\sffamily\bfseries\Huge {{title}}\par}
+  \vspace{0.8cm}
+  {\sffamily\Large \todo{Untertitel}\par}
+
+  \vfill
+  \begin{tabular}{@{}P{3.6cm}P{10cm}@{}}
+    Version & 1.0 vom \today \\
+    Erstellt von & {{author}} \\
+    Kontakt & \todo{E-Mail-Adresse} \\
+  \end{tabular}
+
+  \vspace{1.2cm}
+  \noindent\rule{\linewidth}{2pt}
+\end{titlepage}
+
+% --- Zusammenfassung ---------------------------------------------------------
+\section*{Zusammenfassung}
+\input{sections/00-zusammenfassung}
+\clearpage
+
+\tableofcontents
+\clearpage
+
+\input{sections/01-einleitung}
+\input{sections/02-hintergrund}
+\input{sections/03-vorgehen}
+\input{sections/04-ergebnisse}
+\input{sections/05-grenzen}
+
+\clearpage
+\appendix
+\input{sections/a-glossar}
+
+% refs.bib enthält einen Beispieleintrag, damit das Quellenverzeichnis von
+% Anfang an übersetzt. Zeile und Eintrag löschen, sobald echte Quellen
+% zitiert werden.
+\nocite{lamport1994latex}
+
+\printbibliography[title=Quellen,heading=bibnumbered]
+
+\end{document}

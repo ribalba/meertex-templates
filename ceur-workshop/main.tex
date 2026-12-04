@@ -1,0 +1,127 @@
+%% Venue: {{conference}} {{year}}
+%% Track: {{track}}
+%% Workshop paper in the one-column CEURART format of CEUR Workshop
+%% Proceedings. Note the call for papers, the page limit and the deadline
+%% here.
+%%
+%% ceurart.cls and elsarticle-num-names.bst come from
+%% https://ceur-ws.org/Vol-XXX/CEURART.zip
+%% CEUR-WS does not allow the twocolumn or hf options, and no changes to
+%% margins, font sizes or spacing.
+\documentclass{ceurart}
+
+\sloppy
+
+% Visible placeholders. Nothing marked like this may go into the submission.
+\DeclareRobustCommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\DeclareRobustCommand{\CITE}[1]{\textcolor{blue}{[CITE: #1]}}
+
+% Every number from the data comes from generated macros. A script in the
+% analysis writes them to output/numbers.tex. The paper also compiles
+% without the file.
+\IfFileExists{output/numbers.tex}{\input{output/numbers.tex}}{}
+
+\begin{document}
+
+% The year of publication. ceurart writes it into the PDF metadata, so it
+% must be plain text.
+\copyrightyear{\the\year}
+\copyrightclause{Copyright for this paper by its authors.
+  Use permitted under Creative Commons License Attribution 4.0
+  International (CC BY 4.0).}
+
+% Full name of the event, dates and place.
+\conference{\todo{event, dates, place}}
+
+\title{{{title}}}
+
+% Several affiliations are listed as \author[1,2]{...}. The optional
+% argument after the name takes keys such as email= and orcid=.
+\author[1]{{{author}}}
+\address[1]{\todo{institution, city, country}}
+
+%% ceurart reads the abstract verbatim. It must not start with [ or {, and
+%% a macro at its very start is lost. Start it with a word.
+\begin{abstract}
+  % 150 words or fewer. Context, gap, claim, method, results and one
+  % bounded sentence on what follows.
+  This paper \todo{abstract}
+\end{abstract}
+
+% Plain text only, separated by \sep. ceurart writes the keywords into the
+% PDF metadata, where macros such as \todo break the build.
+\begin{keywords}
+  TODO first keyword \sep
+  TODO second keyword
+\end{keywords}
+
+\maketitle
+
+% A short workshop paper keeps the order of a full paper, compressed. Related
+% work shrinks to one paragraph. The numbered contributions and the
+% conclusion with future work stay.
+
+\section{Introduction}
+\label{sec:intro}
+% Why the problem matters, what exactly is missing and how this paper frames
+% it.
+
+\todo{context with a cited number} \CITE{source of the number}
+
+This paper addresses \todo{one sentence on what this paper does}.
+This paper makes \todo{number} contributions.
+(1) \todo{artifact or finding} (Section~\ref{sec:approach}).
+(2) \todo{artifact or finding} (Section~\ref{sec:evaluation}).
+
+% One paragraph. The strands of prior work and the gap this paper fills.
+\textbf{Related work.} \todo{related work in one paragraph}
+
+\section{Approach}
+\label{sec:approach}
+% The conceptual core and its implementation, with enough detail that
+% someone else can repeat it.
+
+\todo{approach and implementation}
+
+\section{Evaluation}
+\label{sec:evaluation}
+% What was measured, the numbers and what they mean.
+
+\todo{evaluation}
+
+\section{Limitations and Discussion}
+\label{sec:discussion}
+% What the results cannot carry, and what follows from them.
+
+\todo{limitations and discussion}
+
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+% The thesis in one sentence, the key numbers and concrete next steps.
+
+\todo{conclusion}
+
+A natural next step is \todo{concrete future work}.
+
+\section*{Data Availability}
+% Where the data and code are, with links and licence.
+\todo{data availability}
+
+\begin{acknowledgments}
+% Funder with grant number.
+\todo{funding and acknowledgements}
+\end{acknowledgments}
+
+%% Mandatory for CEUR-WS. See https://ceur-ws.org/GenAI/Policy.html
+\section*{Declaration on Generative AI}
+\todo{which AI tools were used for what, following the wording of the CEUR-WS
+policy}
+
+% refs.bib holds one example entry so that the bibliography compiles from
+% the start. Delete this line and the entry once the paper cites real work.
+\nocite{lamport1994latex}
+
+% ceurart sets the bibliography style elsarticle-num-names itself.
+\bibliography{refs}
+
+\end{document}

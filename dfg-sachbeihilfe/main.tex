@@ -1,0 +1,125 @@
+% =============================================================================
+%% DFG research grant (Sachbeihilfe): {{title}}
+%% Call or note: {{conference}} {{year}}
+%
+% Project description (part B of the proposal) for a DFG research grant,
+% Sachbeihilfe in German. The numbered sections and their headings follow
+% the project description template in elan as DFG form 54.01 describes it.
+% Each section file starts with a comment on what the form asks there. The
+% German heading of every section is in a comment next to it, for a proposal
+% in German.
+%
+% THE PROGRAMME (DFG form 50.01, version 09/26)
+%   - Researchers in Germany who completed their academic training (a
+%     doctorate as a rule) may apply. The institution has to be non-profit
+%     and allow immediate publication of the results.
+%   - Proposals can be submitted at any time. There is no deadline.
+%   - The first funding period is at most three years. A renewal proposal
+%     for up to three more years is possible.
+%
+% FORMAT RULES (DFG form 54.01, version 09/26)
+%   - A proposal has three parts. A is the proposal data in elan, with a
+%     summary in German and in English. B is this project description. C
+%     are the attachments, at least one CV per applicant (form 53.200).
+%   - German or English.
+%   - The project description has at most 25 pages. Sections 1 to 3 have
+%     at most 17 pages, sections 4 and 5 at most 8 pages.
+%   - Arial 11 pt or larger, line spacing at least 1.2. The publication list
+%     (section 3) at least Arial 9 pt. This file uses Helvetica, which has
+%     Arial's metrics.
+%   - Mark clearly where you refer to your own work and where to that of
+%     others. Own preliminary work is listed with its publication date.
+%   - Section 3 lists only works cited in sections 1 and 2, with no limit
+%     on their number. At most ten own works may be highlighted, for all
+%     applicants together.
+%   - Disclose the use of generative AI for text and images.
+%   - The final text goes into the DFG template from elan. This LaTeX file is
+%     for writing and reviewing together. Check the current version of every
+%     form before you submit.
+%
+% -----------------------------------------------------------------------------
+% URLS
+% -----------------------------------------------------------------------------
+% Programme page, Sachbeihilfe / Research Grants
+%   https://www.dfg.de/de/foerderung/foerdermoeglichkeiten/programme/einzelfoerderung/sachbeihilfe
+%   https://www.dfg.de/en/research-funding/funding-opportunities/programmes/individual/research-grants
+% Guideline 50.01 (the programme) and 54.01 (proposal preparation instructions)
+%   https://www.dfg.de/formulare/50_01/50_01_de.pdf
+%   https://www.dfg.de/formulare/50_01/50_01_en.pdf
+%   https://www.dfg.de/formulare/54_01
+% Module descriptions 52.01 to 52.07 and 52.14
+%   https://www.dfg.de/formulare/52_01
+% Research data checklist, diversity dimensions
+%   https://www.dfg.de/research_data/checklist
+%   https://www.dfg.de/diversity_dimensions
+% Commercial enterprises 4.02 and 4.03, transfer projects 54.014
+%   https://www.dfg.de/formulare/4_02
+%   https://www.dfg.de/formulare/4_03
+%   https://www.dfg.de/formulare/54_014
+% CV template 53.200 and guidelines for publication lists 1.91
+%   https://www.dfg.de/formulare/53_200_elan
+%   https://www.dfg.de/formulare/1_91
+% Submission portal
+%   https://elan.dfg.de
+% =============================================================================
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}  % ngerman for a proposal in German
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[margin=2.5cm]{geometry}
+\linespread{1.2}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[backend=biber,style=numeric,sorting=nyt,maxbibnames=99]{biblatex}
+\usepackage[hidelinks]{hyperref}
+
+\addbibresource{refs.bib}
+% At most ten own works may be highlighted. Give them keywords = {highlight}
+% in refs.bib and they print in bold.
+\AtEveryBibitem{\ifkeyword{highlight}{\bfseries}{}}
+
+% Visible placeholders. Nothing marked like this may go into the submission.
+\DeclareRobustCommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+\DeclareRobustCommand{\CITE}[1]{\textcolor{blue}{[CITE: #1]}}
+\newcommand{\URL}[1]{\footnote{\url{#1}}}
+
+\title{{{title}}}
+% The applicants with academic title and institution.
+\author{{{author}}}
+\date{DFG research grant (Sachbeihilfe), project description\\Draft of \today}
+
+\begin{document}
+\maketitle
+
+% Part A, entered in elan. Not part of the 25 pages. Kept here so that all
+% applicants review it together with the rest.
+\input{sections/0-summary}
+
+\clearpage
+\setcounter{page}{1}
+% Sections 1 to 3: at most 17 pages.
+\input{sections/1-starting-point}
+\input{sections/2-objectives}
+
+% 3 Projekt- und themenbezogenes Literaturverzeichnis
+\section{Project- and subject-related list of publications}
+\label{sec:publications}
+% Only works cited in sections 1 and 2. Publicly available works only, or
+% works accepted for publication (then enclose the manuscript and the
+% editor's confirmation). At least Arial 9 pt, which \footnotesize gives.
+{\footnotesize
+\printbibliography[heading=none]
+}
+
+\clearpage
+% Sections 4 and 5: at most 8 pages.
+\input{sections/4-supplementary}
+\input{sections/5-modules}
+
+\end{document}

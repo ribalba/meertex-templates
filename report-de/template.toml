@@ -1,0 +1,10 @@
+name = "Technischer Bericht"
+description = "Deutscher technischer Bericht mit KOMA-Script (scrartcl), Titelseite, Kopfzeile, Inhaltsverzeichnis und Anhang. Die Abschnitte liegen in sections/, die Quellen laufen über biblatex und biber."
+category = "Report"
+classes = ["scrartcl"]
+main_file = "main.tex"
+language = "de"
+order = 10
+fill = ["main.tex"]
+source = "https://ctan.org/pkg/koma-script"
+license = "No class file bundled. KOMA-Script comes with TeX Live under LPPL-1.3c. The rest CC0-1.0."
