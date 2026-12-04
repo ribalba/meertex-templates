@@ -1,10 +1,10 @@
 name = "LIPIcs paper"
-description = "Paper in the LIPIcs format of Dagstuhl Publishing (lipics-v2021), used by LIPIcs and OASIcs proceedings. The class and its two logo files are bundled, with the author, CCS and keyword fields, the sections from introduction to conclusion and a refs.bib."
+description = "Paper in the LIPIcs format of Dagstuhl Publishing (lipics-v2021), used by LIPIcs and OASIcs proceedings. The class, its two logo files and the ORCID icon are bundled, with the author, CCS and keyword fields, the sections from introduction to conclusion and a refs.bib."
 category = "Conference paper"
 classes = ["lipics-v2021"]
 main_file = "main.tex"
 language = "en"
 order = 30
 fill = ["main.tex"]
-source = "https://ctan.org/pkg/lipics"
-license = "lipics-v2021.cls, cc-by.pdf and lipics-logo-bw.pdf are part of the lipics bundle of Schloss Dagstuhl, LPPL-1.3 or later. The rest CC0-1.0."
+source = "https://github.com/dagstuhl-publishing/styles/tree/master/LIPIcs/authors"
+license = "lipics-v2021.cls (v3.1.3), cc-by.pdf, lipics-logo-bw.pdf and orcid.pdf come from the LIPIcs author kit of Schloss Dagstuhl, which is under LPPL-1.3c. The rest CC0-1.0."

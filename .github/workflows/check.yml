@@ -7,7 +7,11 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
-    container: texlive/texlive:latest
+    # The TeX Live of meertex's compile service (compile/Dockerfile in the
+    # meertex repository), so a template that passes here compiles there.
+    # The bundled lipics-v2021.cls (v3.1.3, the newest) fails with
+    # thm-restate on TeX Live 2026 ("Command \c@lemma already defined").
+    container: texlive/texlive:TL2025-historic
     steps:
       - uses: actions/checkout@v4
       - name: Install Python if the image lacks it
